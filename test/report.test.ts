@@ -1,10 +1,13 @@
 import { describe, expect, test } from "bun:test";
+import os from "node:os";
+import path from "node:path";
 import { parseBalance } from "../src/balance.ts";
 import type { LedgerRow } from "../src/ledger.ts";
 import { buildReport } from "../src/report.ts";
 import type { ModelRef } from "../src/types.ts";
 
 const NOW = Date.parse("2026-12-10T06:04:00Z");
+const ledgerPath = path.join(os.homedir(), ".omp", "stats.db");
 
 const rows: LedgerRow[] = [
 	{
@@ -51,7 +54,7 @@ describe("DeepSeek report", () => {
 			keyAvailable: true,
 			rows,
 			models,
-			statsPath: "/home/bay/.omp/stats.db",
+			statsPath: ledgerPath,
 		});
 
 		expect(text).toContain("PEAK now, full price");
